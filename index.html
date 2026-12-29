@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>配方定价台 RecipePrice — 私房烘焙成本与售价</title><meta name="description" content="粘贴配方原料，算清单个成本、建议售价与整批利润；放大批量自动生成采购清单。纯本地、免登录、离线可用。">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="styles.css"></head>
+<body><div class="bg" aria-hidden="true"></div>
+<header><div class="logo">🧁</div><div><h1>配方定价台 <span>RecipePrice</span></h1><p>原料＋包装＋人工＋损耗，一次算清单个成本与该卖多少钱</p></div>
+<button id="themeBtn" class="ghost" aria-label="切换深浅色">◐</button></header>
+<main>
+<section class="card">
+ <div class="row wrap"><input id="recipeName" class="title" value="黄油曲奇（示例·虚构）" aria-label="配方名">
+ <select id="savedSel" aria-label="已存配方"></select>
+ <button id="saveBtn">保存配方</button><button id="delBtn" class="ghost">删除</button></div>
+ <h2>原料</h2>
+ <div id="items"></div>
+ <div class="row wrap"><button id="addBtn">＋ 加一行</button>
+ <button id="pasteBtn" class="ghost">粘贴导入</button><button id="demoBtn" class="ghost">恢复示例</button></div>
+ <div id="pasteBox" hidden><textarea id="pasteText" rows="4" placeholder="每行：名称 用量单位 价格/包装规格单位&#10;面粉 500g 12元/1000g&#10;鸡蛋 3个 18/30个"></textarea>
+ <div class="row"><button id="pasteGo">解析导入</button><span id="pasteMsg" class="muted"></span></div></div>
+ <p id="errBox" class="err" role="alert"></p>
+</section>
+<section class="card"><h2>成品与定价</h2>
+ <div class="grid">
+  <label>成品个数<input id="pieces" type="number" min="0" step="1"></label>
+  <label>包装 ¥/个<input id="packPerPiece" type="number" min="0" step="0.1"></label>
+  <label>人工 分钟<input id="laborMin" type="number" min="0" step="5"></label>
+  <label>时薪 ¥/小时<input id="hourly" type="number" min="0" step="1"></label>
+  <label>损耗 %<input id="lossPct" type="number" min="0" max="90" step="1"></label>
+  <label>目标毛利率 %<input id="targetMarginPct" type="number" min="0" max="95" step="5"></label>
+  <label>现售价 ¥/个<input id="actualPrice" type="number" min="0" step="0.5"></label>
+ </div>
+ <div class="hero"><div><small>单个成本</small><strong id="unitCost">—</strong></div>
+ <div><small>建议售价</small><strong id="suggested">—</strong><small id="suggestedRound"></small></div>
+ <div><small>整批利润（按现售价）</small><strong id="batchProfit">—</strong><small id="marginNote"></small></div></div>
+ <p id="breakdown" class="muted"></p>
+ <h3>原料占比（钱花在哪）</h3><div id="bars"></div>
+ <h3>毛利率对照</h3><div id="sens" class="sens"></div>
+</section>
+<section class="card"><h2>放大批量 · 采购清单</h2>
+ <div class="row wrap"><label>做 <input id="batches" type="number" min="1" step="1" value="3" style="width:5em"> 批</label>
+ <span id="shopTotal" class="muted"></span></div>
+ <div id="shop"></div>
+ <div class="row wrap"><button id="copyBtn">复制成本单</button><button id="csvBtn" class="ghost">导出 CSV</button>
+ <button id="jsonBtn" class="ghost">导出备份 JSON</button><label class="fileBtn">导入备份<input id="jsonFile" type="file" accept=".json" hidden></label>
+ <button id="printBtn" class="ghost">打印</button></div>
+ <p class="muted">全部在本机浏览器计算与保存，不上传。估算未含税费与平台手续费，售价请自行判断。示例数据为虚构。</p>
+</section>
+</main><footer>RecipePrice · MIT 开源 · <a href="https://github.com/jk1186439-dotcom/recipeprice-studio">GitHub</a></footer>
+<div id="toast" role="status"></div>
+<script src="core.js"></script><script src="app.js"></script></body></html>
